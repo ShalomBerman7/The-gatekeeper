@@ -1,0 +1,6 @@
+.idea
+.venv
+sql_tables/__pycache__/
+overview_content.py
+project_dump.md
+shared/__pycache__/
