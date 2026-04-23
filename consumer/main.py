@@ -4,9 +4,14 @@ import mysql.connector
 import re
 from pymongo import MongoClient
 from datetime import datetime
+import os
 
-r = redis.StrictRedis(host='localhost', port=6379, decode_responses=True)
-db = mysql.connector.connect(host='localhost', user='root', password='root', database='gatekeeper_db', port=3307)
+redis_host = os.getenv('REDIS_HOST', 'localhost')
+r = redis.StrictRedis(host=redis_host, port=6379, decode_responses=True)
+
+db_host = os.getenv('DB_HOST', 'localhost')
+db = mysql.connector.connect(host=db_host, user='root', password='root', database='gatekeeper_db', port=3306) # בתוך דוקר הפורט הוא 3306
+
 cursor = db.cursor(dictionary=True)
 mongo_client = MongoClient("mongodb://localhost:27017/")
 mongo_db = mongo_client["operation-gatekeeper"]

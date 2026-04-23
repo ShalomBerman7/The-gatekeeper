@@ -50,3 +50,43 @@ services:
       - "5601:5601"
     depends_on:
       - elasticsearch
+
+  setup-db:
+    build: .
+    command: python sql_tables/main.py
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      - DB_HOST=mysql
+
+  publisher:
+    build: .
+    command: python -m publisher.main
+    depends_on:
+      - redis
+      - setup-db
+    environment:
+      - REDIS_HOST=redis
+
+  consumer:
+    build: .
+    command: python consumer/main.py
+    depends_on:
+      - redis
+      - mysql
+      - mongodb
+    environment:
+      - REDIS_HOST=redis
+      - DB_HOST=mysql
+      - MONGO_HOST=mongodb
+
+  sync-elastic:
+    build: .
+    command: python visibility/elastic_db.py
+    depends_on:
+      - mongodb
+      - elasticsearch
+    environment:
+      - MONGO_HOST=mongodb
+      - ELASTIC_HOST=elasticsearch

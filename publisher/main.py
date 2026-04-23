@@ -27,5 +27,5 @@ def stream_json_to_redis(file_path, stream_name):
 
 
 if __name__ == "__main__":
-    stream_json_to_redis('data/intercepts.json', 'intercepts_list')
-    stream_json_to_redis('data/gps_stream.json', 'gps_list')
+    stream_json_to_redis('publisher/data/intercepts.json', 'intercepts_list')
+    stream_json_to_redis('publisher/data/gps_stream.json', 'gps_list')

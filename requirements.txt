@@ -1,0 +1,6 @@
+mysql-connector-python
+redis
+pymongo
+pandas
+numpy
+elasticsearch

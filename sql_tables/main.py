@@ -55,4 +55,4 @@ def process_and_load_data(csv_file):
 
 if __name__ == "__main__":
     create_tables()
-    process_and_load_data('identities.csv')
+    process_and_load_data('sql_tables/identities.csv')
